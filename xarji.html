@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بەرنامێ خەرجیان و قاصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #e6f4f2;
+      --success: #067647;
+      --success-soft: #ecfdf3;
+      --danger: #d92d20;
+      --danger-soft: #fef3f2;
+      --usd: #1d4ed8;
+      --usd-soft: #eff6ff;
+      --iqd: #0f766e;
+      --iqd-soft: #f0fdfa;
+      --hidden-money: #4338ca;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+      --radius: 18px;
+      --nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --usd: #60a5fa;
+      --usd-soft: rgba(96, 165, 250, 0.14);
+      --iqd: #2dd4bf;
+      --iqd-soft: rgba(45, 212, 191, 0.14);
+      --hidden-money: #818cf8;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      --nav-bg: rgba(30, 41, 59, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 6px 2px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28);
+    }
+
+    .hero-card.hidden-vault {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      box-shadow: 0 12px 28px rgba(67, 56, 202, 0.28);
+    }
+
+    .hero-label {
+      font-size: 0.86rem;
+      opacity: 0.9;
+    }
+
+    .hero-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .vault-balance-card {
+      border-radius: 18px;
+      padding: 16px 14px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .vault-balance-card.usd {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    .vault-balance-card.iqd {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    }
+
+    .vault-bal-label {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .vault-bal-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 6px;
+      direction: ltr;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .vault-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .vault-sub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--danger);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .vault-sub-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .vault-sub-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--danger);
+      margin-top: 4px;
+      direction: ltr;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .money-input {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active-add {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .toggle-btn.active-sub {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .toggle-btn.active-usd {
+      background: var(--usd-soft);
+      color: var(--usd);
+      border-color: var(--usd);
+    }
+
+    .toggle-btn.active-iqd {
+      background: var(--iqd-soft);
+      color: var(--iqd);
+      border-color: var(--iqd);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+
+    .expense-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .expense-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .expense-icon.add {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .expense-icon.sub {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .expense-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expense-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .expense-right {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .expense-amount {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--danger);
+      direction: ltr;
+    }
+
+    .expense-amount.add {
+      color: var(--success);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      margin-top: 4px;
+      padding: 2px 4px;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 10px;
+      font-size: 0.9rem;
+    }
+
+    .cat-bar-item {
+      margin-bottom: 12px;
+    }
+
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+      padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn .icon {
+      font-size: 1.18rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #182230;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="app-container">
+    <header>
+      <div>
+        <h1>بەرنامێ خەرجیان</h1>
+        <p id="todayText"></p>
+      </div>
+      <div class="badge" id="currencyBadge">IQD</div>
+    </header>
+
+    <!-- پشکا ١: سەرەکی -->
+    <section id="page-home" class="page active">
+      <div class="hero-card">
+        <div class="hero-label">جەمعا خەرجیێن ئەڤرۆ</div>
+        <div class="hero-amount" id="todayTotal">0 IQD</div>
+        <div class="hero-sub" id="todayCount">0 خەرجی ئەڤرۆ</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">زێدەکرنا خەرجیێ نوی</div>
+        <form id="expenseForm">
+          <div class="form-group">
+            <label for="expTitle">ناڤێ خەرجیێ</label>
+            <input type="text" id="expTitle" placeholder="بۆ نموونە: نان، بەنزین، ئینترنێت..." required />
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="expAmount">بڕێ پارەی</label>
+              <input type="text" id="expAmount" class="money-input" inputmode="decimal" placeholder="0" autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="expDate">مێژوو</label>
+              <input type="date" id="expDate" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="expCategory">جۆرێ خەرجیێ</label>
+            <select id="expCategory">
+              <option value="خوارن">🍔 خوارن</option>
+              <option value="هاتن و چوون">🚗 هاتن و چوون</option>
+              <option value="بازار">🛒 بازار و پێدڤی</option>
+              <option value="بیل">💡 بیل و ئینترنێت</option>
+              <option value="تەندروستی">💊 تەندروستی</option>
+              <option value="یێن دی">📌 یێن دی</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">+ زێدەکرنا خەرجیێ</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>دووماهیک خەرجی</span>
+          <span style="font-size: 0.78rem; color: var(--muted);" id="totalRecordsText">0 تۆمار</span>
+        </div>
+        <div id="recentList" class="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- پشکا ٢: جەمعا هەیڤێ -->
+    <section id="page-monthly" class="page">
+      <div class="card">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="monthPicker">هەیڤێ هەلبژێرە</label>
+          <input type="month" id="monthPicker" />
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-label">جەمعا گشتی یا ڤێ هەیڤێ</div>
+        <div class="hero-amount" id="monthTotal">0 IQD</div>
+        <div class="hero-sub" id="monthCount">0 خەرجی د ڤێ هەیڤێ دا</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">دابەشبوون لدویف جۆران</div>
+        <div id="categoryBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">هەمی خەرجیێن ڤێ هەیڤێ</div>
+        <div id="monthList" class="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- پشکا ٣: قاص -->
+    <section id="page-vault" class="page">
+      <div class="vault-grid">
+        <div class="vault-balance-card usd">
+          <div class="vault-bal-label">جەمعا دۆلاری (USD)</div>
+          <div class="vault-bal-value" id="vaultUsdTotal">$0</div>
+        </div>
+        <div class="vault-balance-card iqd">
+          <div class="vault-bal-label">جەمعا دیناری (IQD)</div>
+          <div class="vault-bal-value" id="vaultIqdTotal">0 IQD</div>
+        </div>
+      </div>
+
+      <div class="vault-sub-grid">
+        <div class="vault-sub-card">
+          <div class="vault-sub-label">کێمکرنا دۆلاری (USD)</div>
+          <div class="vault-sub-value" id="vaultUsdSubTotal">-$0</div>
+        </div>
+        <div class="vault-sub-card">
+          <div class="vault-sub-label">کێمکرنا دیناری (IQD)</div>
+          <div class="vault-sub-value" id="vaultIqdSubTotal">-0 IQD</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">زێدەکرن یان کێمکرن د قاصی دا</div>
+        <form id="vaultForm">
+          <label>جۆرێ کریارێ</label>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn active-add" id="vTypeAdd">+ زێدەکرن</button>
+            <button type="button" class="toggle-btn" id="vTypeSub">- کێمکرن</button>
+          </div>
+
+          <label>جۆرێ پارەی</label>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn active-usd" id="vCurrUsd">USD دۆلار</button>
+            <button type="button" class="toggle-btn" id="vCurrIqd">IQD دینار</button>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="vAmount">بڕێ پارەی</label>
+              <input type="text" id="vAmount" class="money-input" inputmode="decimal" placeholder="0" autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="vDate">تاریخ</label>
+              <input type="date" id="vDate" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vNote">تێبینی</label>
+            <input type="text" id="vNote" placeholder="بۆ نموونە: موچە، کێشان ژ قاصی، قەر..." />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="vaultSubmitBtn">تۆمارکرن د قاصی دا</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>لیستا تۆمارێن قاصی</span>
+          <span style="font-size: 0.78rem; color: var(--muted);" id="vaultCountText">0 تۆمار</span>
+        </div>
+        <div id="vaultList" class="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- پشکا ٤: پارێ ڤەشارتی (بەس زێدەکرنا دیناری و جەمعا وێ) -->
+    <section id="page-hidden" class="page">
+      <div class="hero-card hidden-vault">
+        <div class="hero-label">جەمعا پارێ ڤەشارتی (IQD)</div>
+        <div class="hero-amount" id="hiddenIqdTotal">0 IQD</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">زێدەکرنا دیناری</div>
+        <form id="hiddenForm">
+          <div class="form-group">
+            <label for="hAmount">بڕێ دیناری (IQD)</label>
+            <input type="text" id="hAmount" class="money-input" inputmode="decimal" placeholder="0" autocomplete="off" required />
+          </div>
+          <button type="submit" class="btn btn-primary">+ زێدەکرنا دیناری</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>لیست</span>
+          <span style="font-size: 0.78rem; color: var(--muted);" id="hiddenCountText">0 تۆمار</span>
+        </div>
+        <div id="hiddenList" class="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- پشکا ٥: رێکخستن -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <div class="card-title">گشتی</div>
+        <div class="setting-row">
+          <div>
+            <strong>جۆرێ دراڤی (العملة)</strong>
+            <div class="setting-desc">بۆ پشکا خەرجیێن سەرەکی و هەیڤانە</div>
+          </div>
+          <select id="currencySelect" style="width: auto; min-width: 110px;">
+            <option value="IQD">IQD (دینار)</option>
+            <option value="USD">USD (دۆلار)</option>
+            <option value="TRY">TRY (لیرە)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>دۆخێ تاری (Dark Mode)</strong>
+            <div class="setting-desc">بۆ پاراستنا چاڤان ب شەڤێ</div>
+          </div>
+          <button type="button" id="themeToggleBtn" class="btn btn-soft" style="width: auto; padding: 9px 14px;">گۆهارتن</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">پاراستنا داتایان (Backup)</div>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; line-height: 1.6;">
+          هەمی داتایێن خەرجیان، قاصی و پارێ ڤەشارتی د ناڤ موبایل/کۆمپیوتەرێ تە دا دێ مینن و ژێ ناچن. بۆ پاراستنەکا زێدەتر دشێی Backupێ ژی خەزن بکەی.
+        </p>
+        <div class="stack-btns">
+          <button type="button" id="exportBtn" class="btn btn-soft">📥 داگرتنا Backup (خەزنکرن)</button>
+          <button type="button" id="importBtn" class="btn btn-soft">📤 ڤەگەڕاندنا Backup</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ژێبرنا داتایان</div>
+        <div class="stack-btns">
+          <button type="button" id="clearAllBtn" class="btn btn-danger">🗑️ ژێبرنا هەمی خەرجیان</button>
+          <button type="button" id="clearVaultBtn" class="btn btn-danger">🗑️ ژێبرنا هەمی داتایێن قاصی</button>
+          <button type="button" id="clearHiddenBtn" class="btn btn-danger">🗑️ ژێبرنا پارێ ڤەشارتی</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ٥ بوتونێن بنی: سەرەکی، جەمعا هەیڤێ، قاص، پارێ ڤەشارتی، رێکخستن -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-target="page-home">
+        <span class="icon">🏠</span>
+        <span>سەرەکی</span>
+      </button>
+      <button class="nav-btn" data-target="page-monthly">
+        <span class="icon">📊</span>
+        <span>جەمعا هەیڤێ</span>
+      </button>
+      <button class="nav-btn" data-target="page-vault">
+        <span class="icon">🏦</span>
+        <span>قاص</span>
+      </button>
+      <button class="nav-btn" data-target="page-hidden">
+        <span class="icon">🔒</span>
+        <span>پارێ ڤەشارتی</span>
+      </button>
+      <button class="nav-btn" data-target="page-settings">
+        <span class="icon">⚙️</span>
+        <span>رێکخستن</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'badini_expenses_v1';
+    const VAULT_KEY = 'badini_vault_v1';
+    const HIDDEN_KEY = 'badini_hidden_iqd_v1';
+    const SETTINGS_KEY = 'badini_settings_v1';
+
+    const categoryIcons = {
+      'خوارن': '🍔',
+      'هاتن و چوون': '🚗',
+      'بازار': '🛒',
+      'بیل': '💡',
+      'تەندروستی': '💊',
+      'یێن دی': '📌'
+    };
+
+    let expenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let vaultTx = JSON.parse(localStorage.getItem(VAULT_KEY) || '[]');
+    let hiddenTx = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+    let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"currency":"IQD","dark":false}');
+
+    let vType = 'add';
+    let vCurrency = 'USD';
+
+    const expenseForm = document.getElementById('expenseForm');
+    const expTitle = document.getElementById('expTitle');
+    const expAmount = document.getElementById('expAmount');
+    const expDate = document.getElementById('expDate');
+    const expCategory = document.getElementById('expCategory');
+    const monthPicker = document.getElementById('monthPicker');
+    const currencySelect = document.getElementById('currencySelect');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const toastEl = document.getElementById('toast');
+
+    const vaultForm = document.getElementById('vaultForm');
+    const vAmount = document.getElementById('vAmount');
+    const vDate = document.getElementById('vDate');
+    const vNote = document.getElementById('vNote');
+    const vTypeAdd = document.getElementById('vTypeAdd');
+    const vTypeSub = document.getElementById('vTypeSub');
+    const vCurrUsd = document.getElementById('vCurrUsd');
+    const vCurrIqd = document.getElementById('vCurrIqd');
+
+    const hiddenForm = document.getElementById('hiddenForm');
+    const hAmount = document.getElementById('hAmount');
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '').replace(/[٠-٩]/g, d => '0123456789'['٠-٩'.indexOf(d)]);
+    }
+
+    function parseMoneyInput(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      const cleaned = normalizeDigits(val)
+        .replace(/[،,\s]/g, '')
+        .trim();
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function attachMoneyInputFormatter(inputEl) {
+      inputEl.addEventListener('input', () => {
+        const raw = normalizeDigits(inputEl.value);
+        const stripped = raw.replace(/[^0-9.]/g, '');
+
+        if (!stripped) {
+          inputEl.value = '';
+          return;
+        }
+
+        const parts = stripped.split('.');
+        const intPartRaw = parts[0];
+        const hasDot = parts.length > 1;
+        const decPart = parts.slice(1).join('').slice(0, 2);
+
+        const intFormatted = intPartRaw.replace(/\B(?=(\d{3})+(?!\d))/g, '،');
+        inputEl.value = hasDot ? `${intFormatted}.${decPart}` : intFormatted;
+      });
+    }
+
+    function formatMoney(amount, currency = settings.currency) {
+      const num = Number(amount) || 0;
+      const isNeg = num < 0;
+      const absFormatted = Math.abs(num)
+        .toLocaleString('en-US', { maximumFractionDigits: 2 })
+        .replace(/,/g, '،');
+
+      const sign = isNeg ? '-' : '';
+      if (currency === 'USD') {
+        return sign + '$' + absFormatted;
+      }
+      return sign + absFormatted + ' ' + currency;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function saveExpenses() { localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses)); }
+    function saveVault() { localStorage.setItem(VAULT_KEY, JSON.stringify(vaultTx)); }
+    function saveHidden() { localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenTx)); }
+    function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!settings.dark);
+      themeToggleBtn.textContent = settings.dark ? 'رۆناهی (Light)' : 'تاری (Dark)';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderItem(item) {
+      const icon = categoryIcons[item.category] || '📌';
+      return `
+        <div class="expense-item">
+          <div class="expense-info">
+            <div class="expense-icon">${icon}</div>
+            <div style="min-width:0;">
+              <div class="expense-title">${escapeHtml(item.title)}</div>
+              <div class="expense-meta">${item.category} • ${item.date}</div>
+            </div>
+          </div>
+          <div class="expense-right">
+            <div class="expense-amount">-${formatMoney(item.amount)}</div>
+            <button class="delete-btn" onclick="deleteExpense('${item.id}')">ژێبرن ✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVault() {
+      let usdTotal = 0;
+      let iqdTotal = 0;
+      let usdSubTotal = 0;
+      let iqdSubTotal = 0;
+
+      vaultTx.forEach(tx => {
+        const val = Number(tx.amount) || 0;
+        if (tx.type === 'add') {
+          if (tx.currency === 'USD') usdTotal += val;
+          else iqdTotal += val;
+        } else {
+          if (tx.currency === 'USD') {
+            usdTotal -= val;
+            usdSubTotal += val;
+          } else {
+            iqdTotal -= val;
+            iqdSubTotal += val;
+          }
+        }
+      });
+
+      document.getElementById('vaultUsdTotal').textContent = formatMoney(usdTotal, 'USD');
+      document.getElementById('vaultIqdTotal').textContent = formatMoney(iqdTotal, 'IQD');
+      document.getElementById('vaultUsdSubTotal').textContent = '-' + formatMoney(usdSubTotal, 'USD');
+      document.getElementById('vaultIqdSubTotal').textContent = '-' + formatMoney(iqdSubTotal, 'IQD');
+      document.getElementById('vaultCountText').textContent = `${vaultTx.length} تۆمار`;
+
+      const sorted = [...vaultTx].sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      const listEl = document.getElementById('vaultList');
+      if (sorted.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">هێشتا چ داتا د قاصی دا نینن</div>';
+      } else {
+        listEl.innerHTML = sorted.map(tx => {
+          const isAdd = tx.type === 'add';
+          const noteText = tx.note && tx.note.trim() ? tx.note : (isAdd ? 'زێدەکرن' : 'کێمکرن');
+          const sign = isAdd ? '+' : '-';
+          return `
+            <div class="expense-item">
+              <div class="expense-info">
+                <div class="expense-icon ${isAdd ? 'add' : 'sub'}">${isAdd ? '↓' : '↑'}</div>
+                <div style="min-width:0;">
+                  <div class="expense-title">${escapeHtml(noteText)}</div>
+                  <div class="expense-meta">${tx.currency} • ${tx.date}</div>
+                </div>
+              </div>
+              <div class="expense-right">
+                <div class="expense-amount ${isAdd ? 'add' : ''}">${sign}${formatMoney(tx.amount, tx.currency)}</div>
+                <button class="delete-btn" onclick="deleteVaultTx('${tx.id}')">ژێبرن ✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderHidden() {
+      const total = hiddenTx.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+      document.getElementById('hiddenIqdTotal').textContent = formatMoney(total, 'IQD');
+      document.getElementById('hiddenCountText').textContent = `${hiddenTx.length} تۆمار`;
+
+      const sorted = [...hiddenTx].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const listEl = document.getElementById('hiddenList');
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">هێشتا چ تۆمار نینن</div>';
+      } else {
+        listEl.innerHTML = sorted.map(tx => `
+          <div class="expense-item">
+            <div class="expense-amount add" style="font-size:1.05rem;">+${formatMoney(tx.amount, 'IQD')}</div>
+            <button class="delete-btn" onclick="deleteHiddenTx('${tx.id}')">ژێبرن ✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAll() {
+      const today = getTodayISO();
+      document.getElementById('todayText').textContent = 'ئەڤرۆ: ' + today;
+      document.getElementById('currencyBadge').textContent = settings.currency;
+      currencySelect.value = settings.currency;
+
+      const sorted = [...expenses].sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      const todayItems = sorted.filter(e => e.date === today);
+      const todaySum = todayItems.reduce((sum, e) => sum + Number(e.amount), 0);
+      document.getElementById('todayTotal').textContent = formatMoney(todaySum);
+      document.getElementById('todayCount').textContent = `${todayItems.length} خەرجی ئەڤرۆ`;
+      document.getElementById('totalRecordsText').textContent = `${expenses.length} تۆمار`;
+
+      const recentList = document.getElementById('recentList');
+      recentList.innerHTML = sorted.length === 0
+        ? '<div class="empty-state">هێشتا چ خەرجی نەهاتینە زێدەکرن</div>'
+        : sorted.slice(0, 10).map(renderItem).join('');
+
+      const selectedMonth = monthPicker.value || today.slice(0, 7);
+      const monthItems = sorted.filter(e => e.date && e.date.startsWith(selectedMonth));
+      const monthSum = monthItems.reduce((sum, e) => sum + Number(e.amount), 0);
+
+      document.getElementById('monthTotal').textContent = formatMoney(monthSum);
+      document.getElementById('monthCount').textContent = `${monthItems.length} خەرجی د ڤێ هەیڤێ دا`;
+
+      const monthList = document.getElementById('monthList');
+      monthList.innerHTML = monthItems.length === 0
+        ? '<div class="empty-state">د ڤێ هەیڤێ دا چ خەرجی نینن</div>'
+        : monthItems.map(renderItem).join('');
+
+      const catTotals = {};
+      monthItems.forEach(e => {
+        catTotals[e.category] = (catTotals[e.category] || 0) + Number(e.amount);
+      });
+
+      const breakdownEl = document.getElementById('categoryBreakdown');
+      const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      breakdownEl.innerHTML = entries.length === 0
+        ? '<div class="empty-state">داتا نینن بۆ نیشاندانێ</div>'
+        : entries.map(([cat, amt]) => {
+            const pct = monthSum > 0 ? Math.round((amt / monthSum) * 100) : 0;
+            return `
+              <div class="cat-bar-item">
+                <div class="cat-bar-head">
+                  <span>${categoryIcons[cat] || '📌'} ${cat} (${pct}%)</span>
+                  <span style="direction:ltr;">${formatMoney(amt)}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      renderVault();
+      renderHidden();
+    }
+
+    // Attach live money formatters
+    attachMoneyInputFormatter(expAmount);
+    attachMoneyInputFormatter(vAmount);
+    attachMoneyInputFormatter(hAmount);
+
+    // Vault toggles
+    vTypeAdd.addEventListener('click', () => { vType = 'add'; vTypeAdd.className = 'toggle-btn active-add'; vTypeSub.className = 'toggle-btn'; });
+    vTypeSub.addEventListener('click', () => { vType = 'sub'; vTypeSub.className = 'toggle-btn active-sub'; vTypeAdd.className = 'toggle-btn'; });
+    vCurrUsd.addEventListener('click', () => { vCurrency = 'USD'; vCurrUsd.className = 'toggle-btn active-usd'; vCurrIqd.className = 'toggle-btn'; });
+    vCurrIqd.addEventListener('click', () => { vCurrency = 'IQD'; vCurrIqd.className = 'toggle-btn active-iqd'; vCurrUsd.className = 'toggle-btn'; });
+
+    // Add Vault Tx
+    vaultForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseMoneyInput(vAmount.value);
+      const date = vDate.value || getTodayISO();
+      const note = vNote.value.trim();
+      if (amount <= 0) { showToast('بڕەکێ دروست بنڤیسە'); return; }
+      vaultTx.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 6), type: vType, currency: vCurrency, amount, date, note, createdAt: Date.now() });
+      saveVault();
+      vAmount.value = '';
+      vNote.value = '';
+      renderVault();
+      showToast('د قاصی دا هاتە خەزنکرن ✅');
+    });
+
+    window.deleteVaultTx = function(id) {
+      if (!confirm('تە دڤێت ڤێ تۆمارا قاصی ژێ ببەی؟')) return;
+      vaultTx = vaultTx.filter(t => t.id !== id);
+      saveVault();
+      renderVault();
+      showToast('هاتە ژێبرن');
+    };
+
+    // Add Hidden IQD (amount only)
+    hiddenForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseMoneyInput(hAmount.value);
+      if (amount <= 0) { showToast('بڕەکێ دروست بنڤیسە'); return; }
+      hiddenTx.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 6), amount, createdAt: Date.now() });
+      saveHidden();
+      hAmount.value = '';
+      renderHidden();
+      showToast('د پارێ ڤەشارتی دا هاتە زێدەکرن ✅');
+    });
+
+    window.deleteHiddenTx = function(id) {
+      if (!confirm('تە دڤێت ڤێ تۆمارێ ژێ ببەی؟')) return;
+      hiddenTx = hiddenTx.filter(t => t.id !== id);
+      saveHidden();
+      renderHidden();
+      showToast('هاتە ژێبرن');
+    };
+
+    // Add Expense
+    expenseForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = expTitle.value.trim();
+      const amount = parseMoneyInput(expAmount.value);
+      const date = expDate.value || getTodayISO();
+      const category = expCategory.value;
+      if (!title || amount <= 0) { showToast('هیڤیدارین زانیاریێن دروست بنڤیسە'); return; }
+      expenses.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 6), title, amount, date, category, createdAt: Date.now() });
+      saveExpenses();
+      expTitle.value = '';
+      expAmount.value = '';
+      renderAll();
+      showToast('خەرجی ب سەرکەفتی هاتە خەزنکرن ✅');
+    });
+
+    window.deleteExpense = function(id) {
+      if (!confirm('تە دڤێت ڤێ خەرجیێ ژێ ببەی؟')) return;
+      expenses = expenses.filter(e => e.id !== id);
+      saveExpenses();
+      renderAll();
+      showToast('هاتە ژێبرن');
+    };
+
+    // Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    monthPicker.addEventListener('change', renderAll);
+
+    currencySelect.addEventListener('change', () => {
+      settings.currency = currencySelect.value;
+      saveSettings();
+      renderAll();
+      showToast('دراڤ هاتە گۆهارتن');
+    });
+
+    themeToggleBtn.addEventListener('click', () => {
+      settings.dark = !settings.dark;
+      saveSettings();
+      applyTheme();
+    });
+
+    // Export Backup
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const data = JSON.stringify({ expenses, vaultTx, hiddenTx, settings }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `xerciyan-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup هاتە داگرتن');
+    });
+
+    // Import Backup
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.expenses)) expenses = parsed.expenses;
+          if (Array.isArray(parsed.vaultTx)) vaultTx = parsed.vaultTx;
+          if (Array.isArray(parsed.hiddenTx)) hiddenTx = parsed.hiddenTx;
+          if (parsed.settings) settings = parsed.settings;
+          saveExpenses(); saveVault(); saveHidden(); saveSettings();
+          applyTheme(); renderAll();
+          showToast('Backup ب سەرکەفتی هاتە ڤەگەڕاندن ✅');
+        } catch {
+          showToast('کێشەیەک د خواندنا فایلێ دا هەیە');
+        }
+        importFile.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // Clear All
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (!confirm('تۆ پشتراستی کو دڤێت هەمی خەرجی ژێ بچن؟')) return;
+      expenses = []; saveExpenses(); renderAll(); showToast('هەمی خەرجی هاتنە ژێبرن');
+    });
+
+    document.getElementById('clearVaultBtn').addEventListener('click', () => {
+      if (!confirm('تۆ پشتراستی کو دڤێت هەمی داتایێن قاصی ژێ بچن؟')) return;
+      vaultTx = []; saveVault(); renderVault(); showToast('هەمی داتایێن قاصی هاتنە ژێبرن');
+    });
+
+    document.getElementById('clearHiddenBtn').addEventListener('click', () => {
+      if (!confirm('تۆ پشتراستی کو دڤێت هەمی داتایێن پارێ ڤەشارتی ژێ بچن؟')) return;
+      hiddenTx = []; saveHidden(); renderHidden(); showToast('پارێ ڤەشارتی هاتە ژێبرن');
+    });
+
+    // Init
+    expDate.value = getTodayISO();
+    vDate.value = getTodayISO();
+    monthPicker.value = getTodayISO().slice(0, 7);
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
